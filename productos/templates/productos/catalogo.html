@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Catálogo - Mi Tienda</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧑‍💻</text></svg>">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px 0;
+        }
+        .container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        h1 {
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+        .product-card {
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            transition: transform 0.3s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 12px rgba(0,0,0,0.2);
+        }
+        .product-content {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+        .product-image {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-right: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        .product-info {
+            flex: 1;
+        }
+        .product-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        .product-price {
+            font-size: 1.8rem;
+            color: #27ae60;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        .product-description {
+            color: #34495e;
+            margin-bottom: 15px;
+        }
+        .btn-details {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 25px;
+            padding: 10px 25px;
+            color: white;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+        .btn-details:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        .btn-home {
+            background: #e74c3c;
+            border-radius: 25px;
+        }
+        .btn-home:hover {
+            background: #c0392b;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1><i class="material-icons" style="vertical-align: middle;">shopping_cart</i> Catálogo de Productos</h1>
+        <a href="/" class="btn btn-home waves-effect waves-light">
+            <i class="material-icons left">home</i>Volver al Inicio
+        </a>
+        <br><br>
+        
+        {% for producto in productos %}
+        <div class="product-card">
+            <div class="product-content">
+                {% if producto.imagen %}
+                <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}" class="product-image">
+                {% else %}
+                <img src="https://via.placeholder.com/150" alt="Sin imagen" class="product-image">
+                {% endif %}
+                
+                <div class="product-info">
+                    <div class="product-title">{{ producto.nombre }}</div>
+                    <div class="product-price">${{ producto.precio }}</div>
+                    <p class="product-description">{{ producto.descripcion_corta }}</p>
+                    <a href="/producto/{{ producto.id }}/" class="btn-details waves-effect">
+                        <i class="material-icons left">visibility</i>Ver Detalles
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+</body>
+</html>
